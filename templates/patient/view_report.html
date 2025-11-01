@@ -1,0 +1,66 @@
+<!-- Converted from src/pages/patient view report -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="py-10 bg-gray-50">
+    <div class="arogya-container max-w-4xl">
+        <a href="/patient/dashboard" class="text-arogya-600 hover:underline mb-4 inline-block">← Back to Dashboard</a>
+        
+        <div class="bg-white rounded-lg shadow-md p-8">
+            {% if report.letterhead %}
+            <div class="border-b border-gray-200 pb-4 mb-6">
+                <h2 class="text-2xl font-bold text-arogya-700">{{ report.letterhead.hospital_name }}</h2>
+                <p class="text-gray-600 text-sm mt-2">{{ report.letterhead.address }}</p>
+                <p class="text-gray-600 text-sm">{{ report.letterhead.contact_info }}</p>
+            </div>
+            {% endif %}
+            
+            <div class="mb-6">
+                <h1 class="text-3xl font-bold mb-4 text-gray-900">Medical Report</h1>
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <p class="text-gray-500">Patient ID:</p>
+                        <p class="font-medium">{{ report.patient_id }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">Date:</p>
+                        <p class="font-medium">{{ report.created_at }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">Doctor:</p>
+                        <p class="font-medium">Dr. {{ report.doctor_name }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">Hospital:</p>
+                        <p class="font-medium">{{ report.hospital_name }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-200 pt-6 space-y-6">
+                <div>
+                    <h3 class="text-lg font-semibold mb-2 text-gray-900">Diagnosis</h3>
+                    <p class="text-gray-700">{{ report.diagnosis }}</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-2 text-gray-900">Prescription</h3>
+                    <p class="text-gray-700 whitespace-pre-line">{{ report.prescription }}</p>
+                </div>
+                
+                {% if report.notes %}
+                <div>
+                    <h3 class="text-lg font-semibold mb-2 text-gray-900">Additional Notes</h3>
+                    <p class="text-gray-700 whitespace-pre-line">{{ report.notes }}</p>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="mt-8 pt-6 border-t border-gray-200 text-center text-sm text-gray-500">
+                <p>This is a digital medical report generated through Arogya Mitra</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

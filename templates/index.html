@@ -1,0 +1,61 @@
+<!-- Converted from src/pages/LandingPage.tsx -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex flex-col min-h-screen">
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-arogya-700 to-arogya-500 text-white py-20">
+        <div class="arogya-container text-center">
+            <h1 class="text-5xl font-bold mb-4">Welcome to Arogya Mitra</h1>
+            <p class="text-xl mb-8">Aapki Sehat Ka Digital Saathi</p>
+            <p class="text-lg mb-8 max-w-2xl mx-auto">
+                Your trusted digital healthcare companion. Connect with doctors, manage your health records, and access medical services all in one place.
+            </p>
+            <a href="/login" class="inline-block bg-white text-arogya-700 px-8 py-3 rounded-md font-semibold hover:bg-gray-100">
+                Get Started
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16">
+        <div class="arogya-container">
+            <h2 class="text-3xl font-bold text-center mb-12">Why Choose Arogya Mitra?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md arogya-card">
+                    <div class="w-12 h-12 bg-arogya-100 rounded-full flex items-center justify-center mb-4">
+                        <span class="text-2xl">🏥</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Find Doctors</h3>
+                    <p class="text-gray-600">Search and connect with verified healthcare professionals in your area.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md arogya-card">
+                    <div class="w-12 h-12 bg-arogya-100 rounded-full flex items-center justify-center mb-4">
+                        <span class="text-2xl">📋</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Digital Reports</h3>
+                    <p class="text-gray-600">Access and manage your medical records securely from anywhere.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md arogya-card">
+                    <div class="w-12 h-12 bg-arogya-100 rounded-full flex items-center justify-center mb-4">
+                        <span class="text-2xl">📱</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">QR Code Access</h3>
+                    <p class="text-gray-600">Share your medical information securely with doctors using QR codes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-arogya-50 py-16">
+        <div class="arogya-container text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Get Started?</h2>
+            <p class="text-lg text-gray-600 mb-8">Join thousands of users who trust Arogya Mitra for their healthcare needs.</p>
+            <a href="/login" class="inline-block arogya-gradient text-white px-8 py-3 rounded-md font-semibold hover:opacity-90">
+                Login Now
+            </a>
+        </div>
+    </section>
+{% endblock %}
+

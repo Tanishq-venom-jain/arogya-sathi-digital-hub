@@ -1,0 +1,44 @@
+# Arogya Sathi Digital Hub - FastAPI Backend
+# Converted from Node.js + Express to Python + FastAPI
+# Updated for Python 3.13 compatibility
+
+# Web Framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+jinja2>=3.1.0
+python-multipart>=0.0.12
+itsdangerous>=2.1.0  # Required for SessionMiddleware
+
+# Environment Variables
+python-dotenv>=1.0.0
+
+# Authentication & Security
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+
+# Data Validation
+pydantic>=2.10.0
+pydantic[email]>=2.10.0
+
+# CORS
+# Included in fastapi
+
+# Database (Choose one based on your needs)
+# For MongoDB:
+# motor>=3.6.0
+# pymongo>=4.10.0
+
+# For PostgreSQL/MySQL:
+# sqlalchemy>=2.0.36
+# psycopg2-binary>=2.9.10  # For PostgreSQL
+# mysql-connector-python>=9.1.0  # For MySQL
+
+# File Upload
+python-multipart>=0.0.12
+
+# Date/Time Utilities
+python-dateutil>=2.9.0
+
+# QR Code Generation (optional, if needed)
+# qrcode[pil]>=8.0
+

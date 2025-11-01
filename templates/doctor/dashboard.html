@@ -1,0 +1,106 @@
+<!-- Converted from src/pages/doctor/Dashboard.tsx -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="py-10 bg-gray-50">
+    <div class="arogya-container">
+        {% if error %}
+        <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4">
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        <div class="bg-gradient-to-r from-arogya-700 to-arogya-500 rounded-lg p-6 mb-8 text-white">
+            <h1 class="text-2xl font-bold mb-2">Welcome Dr. {{ user.name.split(' ')[1] if user.name.split(' ')|length > 1 else user.name }}</h1>
+            <p>Manage your appointments and create medical reports</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow-md arogya-card cursor-pointer hover:bg-gray-50">
+                <div class="w-10 h-10 rounded-full bg-arogya-100 text-arogya-600 flex items-center justify-center mr-4 mb-4">
+                    <span class="text-2xl">📱</span>
+                </div>
+                <h3 class="font-medium mb-1 text-gray-900">Scan QR Code</h3>
+                <p class="text-sm text-gray-500">Access patient information</p>
+            </div>
+            <a href="/doctor/create-report" class="bg-white p-6 rounded-lg shadow-md arogya-card cursor-pointer hover:bg-gray-50 block">
+                <div class="w-10 h-10 rounded-full bg-arogya-100 text-arogya-600 flex items-center justify-center mr-4 mb-4">
+                    <span class="text-2xl">➕</span>
+                </div>
+                <h3 class="font-medium mb-1 text-gray-900">New Medical Report</h3>
+                <p class="text-sm text-gray-500">Create a prescription or report</p>
+            </a>
+            <a href="/doctor/reports" class="bg-white p-6 rounded-lg shadow-md arogya-card cursor-pointer hover:bg-gray-50 block">
+                <div class="w-10 h-10 rounded-full bg-arogya-100 text-arogya-600 flex items-center justify-center mr-4 mb-4">
+                    <span class="text-2xl">📋</span>
+                </div>
+                <h3 class="font-medium mb-1 text-gray-900">Medical Reports</h3>
+                <p class="text-sm text-gray-500">View your previous reports</p>
+            </a>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-xl font-semibold mb-4 text-gray-900">Patient QR Scanner</h2>
+            <form method="POST" action="/doctor/validate-qr" class="flex space-x-2">
+                <input 
+                    type="text" 
+                    name="qr_code" 
+                    placeholder="Enter QR code here" 
+                    class="flex-1 px-4 py-2 border border-gray-300 rounded-md"
+                    required
+                >
+                <button type="submit" class="px-4 py-2 arogya-gradient text-white rounded-md hover:opacity-90">
+                    Validate
+                </button>
+            </form>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-4 text-gray-900">Today's Appointments</h2>
+                {% if appointments %}
+                <div class="space-y-4">
+                    {% for appointment in appointments %}
+                    <div class="p-4 border border-gray-200 rounded-lg">
+                        <p class="font-medium">{{ appointment.patient_name }}</p>
+                        <p class="text-gray-500 text-sm">{{ appointment.date }}</p>
+                        <p class="text-sm mt-1">Fee: ₹{{ appointment.total_fee }}</p>
+                        <form method="GET" action="/doctor/create-report" style="display: inline;">
+                            <input type="hidden" name="patient_id" value="{{ appointment.patient_id }}">
+                            <input type="hidden" name="patient_name" value="{{ appointment.patient_name }}">
+                            <button type="submit" class="text-arogya-600 border border-arogya-300 px-3 py-1 rounded text-sm hover:bg-arogya-50 inline-block mt-2">
+                                Create Report
+                            </button>
+                        </form>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-8 text-gray-500">
+                    <p>No appointments for today</p>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-4 text-gray-900">Earnings Summary</h2>
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div class="bg-white p-4 rounded-lg border border-gray-200 text-center">
+                        <p class="text-gray-500 text-sm mb-1">Today</p>
+                        <p class="text-xl font-bold text-arogya-700">₹{{ earnings.today }}</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-gray-200 text-center">
+                        <p class="text-gray-500 text-sm mb-1">This Week</p>
+                        <p class="text-xl font-bold text-arogya-700">₹{{ earnings.week }}</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-gray-200 text-center">
+                        <p class="text-gray-500 text-sm mb-1">This Month</p>
+                        <p class="text-xl font-bold text-arogya-700">₹{{ earnings.month }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

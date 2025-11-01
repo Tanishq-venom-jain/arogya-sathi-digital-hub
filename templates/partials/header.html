@@ -1,0 +1,35 @@
+<!-- Converted from src/components/layout/Header.tsx -->
+<header class="bg-white shadow-sm">
+    <div class="arogya-container py-4">
+        <div class="flex items-center justify-between">
+            <a href="/" class="flex items-center space-x-2">
+                <div class="arogya-gradient w-10 h-10 rounded-full flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">AM</span>
+                </div>
+                <div>
+                    <h1 class="font-bold text-xl text-arogya-700">Arogya Mitra</h1>
+                    <p class="text-xs text-gray-500">Aapki Sehat Ka Digital Saathi</p>
+                </div>
+            </a>
+            
+            <div class="flex items-center space-x-4">
+                {% if user %}
+                <div class="text-right">
+                    <p class="font-medium">{{ user.name }}</p>
+                    <p class="text-xs text-gray-500 capitalize">{{ user.role }}</p>
+                </div>
+                <form method="POST" action="/logout" style="display: inline;">
+                    <button type="submit" class="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50">
+                        Logout
+                    </button>
+                </form>
+                {% else %}
+                <a href="/login" class="px-4 py-2 arogya-gradient text-white rounded-md hover:opacity-90">
+                    Login
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</header>
+

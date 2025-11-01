@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Arogya Mitra - Aapki Sehat Ka Digital Saathi{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .arogya-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        .arogya-gradient {
+            background: linear-gradient(135deg, #0284c7 0%, #059669 100%);
+        }
+        .arogya-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .arogya-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .text-arogya-700 { color: #0284c7; }
+        .text-arogya-600 { color: #059669; }
+        .bg-arogya-50 { background-color: #f0fdfa; }
+        .bg-arogya-100 { background-color: #ccfbf1; }
+        .border-arogya-300 { border-color: #5eead4; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-50">
+    {% include 'partials/header.html' %}
+    
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+    
+    {% include 'partials/footer.html' %}
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+

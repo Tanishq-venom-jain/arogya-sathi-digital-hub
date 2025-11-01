@@ -1,0 +1,61 @@
+<!-- Converted from src/pages/patient/Reports.tsx -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="py-10 bg-gray-50">
+    <div class="arogya-container">
+        <div class="mb-6">
+            <a href="/patient/dashboard" class="text-arogya-600 hover:underline mb-4 inline-block">← Back to Dashboard</a>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">All Medical Reports</h1>
+            <p class="text-gray-600">Your complete medical history</p>
+        </div>
+        
+        {% if reports %}
+        <div class="space-y-4">
+            {% for report in reports %}
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-1">{{ report.hospital_name }}</h3>
+                        <p class="text-sm text-gray-500">Dr. {{ report.doctor_name }}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm text-gray-500">{{ report.created_at }}</p>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <p class="text-sm font-medium text-gray-700 mb-2">Diagnosis:</p>
+                    <p class="text-gray-900">{{ report.diagnosis }}</p>
+                </div>
+                
+                <div class="mb-4">
+                    <p class="text-sm font-medium text-gray-700 mb-2">Prescription:</p>
+                    <p class="text-gray-900 whitespace-pre-line">{{ report.prescription }}</p>
+                </div>
+                
+                {% if report.notes %}
+                <div class="mb-4">
+                    <p class="text-sm font-medium text-gray-700 mb-2">Notes:</p>
+                    <p class="text-gray-900 whitespace-pre-line">{{ report.notes }}</p>
+                </div>
+                {% endif %}
+                
+                <div class="flex gap-4 pt-4 border-t border-gray-200">
+                    <a href="/patient/report/{{ report.id }}" class="text-arogya-600 hover:text-arogya-800 text-sm font-medium">
+                        View Full Report →
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="bg-white rounded-lg shadow-md p-12 text-center">
+            <p class="text-gray-500 text-lg mb-4">No medical reports yet</p>
+            <p class="text-gray-400 text-sm">Your medical reports will appear here once doctors create them</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
